@@ -108,7 +108,7 @@ Leave these values empty for a default `disk` deployment. Configure them only wh
 | `S3_KEY_ID` | S3 access key ID. | Attachments or SeaSearch use S3 |
 | `S3_SECRET_KEY` | S3 secret access key. | Attachments or SeaSearch use S3 |
 | `S3_FILE_BUCKET` | Bucket for uploaded files. | `ATTACHMENT_STORAGE_BACKEND=s3` |
-| `S3_WEB_CRAWL_BUCKET` | Bucket for connection assets, such as email attachments. | `ATTACHMENT_STORAGE_BACKEND=s3` |
+| `S3_CONNECTION_BUCKET` | Bucket for connection assets, such as email attachments. | `ATTACHMENT_STORAGE_BACKEND=s3` |
 | `S3_SEASEARCH_BUCKET` | Bucket for SeaSearch data. Mapped to `S3_SS_BUCKET` unless explicitly overridden by that variable. | Resolved `SS_STORAGE_TYPE=s3` |
 | `S3_AWS_REGION` | AWS region for SeaSearch S3 requests. | `us-east-1` |
 | `S3_USE_V4_SIGNATURE` | Use Signature Version 4 for SeaSearch S3 requests. | `true` |

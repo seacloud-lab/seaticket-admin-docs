@@ -54,11 +54,12 @@ Under **Organization permissions**, grant:
 
 Under **Where can this GitHub App be installed?**, select **Only on this account** if the app will only be installed on the account that owns it, or **Any account** to let other accounts install it. Then click **Create GitHub App**.
 
-## Step 5: Note the App ID and generate a private key
+## Step 5: Note the App ID, Client ID and generate a private key and client secret
 
-1. On the app's settings page, note the **App ID** (not the Client ID, which SeaTicket does not use).
+1. On the app's settings page, note the **App ID** and **Client ID** (the Client ID appears below the App ID).
 2. Note the app's URL slug. GitHub derives it from the app name and shows it at `https://github.com/apps/<slug>`; the slug is not always identical to the name, since spaces become hyphens.
-3. Under **Private keys**, click **Generate a private key**. GitHub downloads a `.pem` file, and this is the only opportunity to download it.
+3. Navigate to **Credentials**, click **New secret** to create a **Client Secret**. Store this secret safely, as it will not be displayed again.
+4. Under **Private keys**, click **Generate a private key**. GitHub downloads a `.pem` file, and this is the only opportunity to download it.
 
 ## Step 6: Configure SeaTicket
 
@@ -83,6 +84,8 @@ global:
     GITHUB_APP_NAME: "<your-app-slug>"
     GITHUB_APP_ID: "<your-app-id>"
     GITHUB_PRIVATE_KEY_PATH: "/opt/seaticket/conf/github-app.pem"
+    GITHUB_CLIENT_ID: "<your-client-id>"
+    GITHUB_CLIENT_SECRET: "<your-client-secret>"
 ```
 
 !!! warning "A wrong private key path fails silently"
