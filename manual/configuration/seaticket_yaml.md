@@ -219,7 +219,7 @@ Please refer [here](../integrations/overview.md) for the details.
 The following are the default values, normally, you don't need to make any additional settings for this part
 
 ```yaml
-seaqa-ai:
+seaticket-ai:
   MAX_STEPS: 20 # Maximum Chat execution steps per request
   AGENT_MAX_STEPS: 20 # Default maximum execution steps per Agent phase
   MAX_TOOL_CALLS_PER_RESPONSE: 3 # Maximum tool calls executed from one Chat model response
@@ -250,6 +250,9 @@ seaqa-ai:
 !!! note "About `GET_RECORDS_MAX_RECORDS`"
     Search tools return metadata, summaries, and available snippets rather than full record content. Chat and Agent use `get_records(targets=[...])` to selectively read records. Repeated reads of the same record do not consume additional record budget; invalid targets and failed reads do not consume it either. Once the record budget is exhausted, additional records cannot be read, even if execution steps remain.
 
+!!! note "About search reranking"
+    Chat and Agent search tools combine keyword search and vector search. After hybrid retrieval, SeaTicket uses the model specified by `AI_UTILS_TIER.rerank_relevance` to rerank the remaining candidate records. If 5 or fewer candidates remain, reranking is skipped and those records are returned directly. The rerank model is still required when more than 5 candidates remain. Search tools still return at most 5 records per call.
+
 !!! note "About `MAX_STEPS`"
     `MAX_STEPS`, `AGENT_MAX_STEPS`, and `MAX_TOOL_CALLS_PER_RESPONSE` must be positive integers. These are upper limits: Chat and Agent can finish earlier when enough evidence is available. Increasing execution limits can increase latency and token usage; it does not increase the shared record-reading budget.
 
@@ -259,7 +262,7 @@ seaqa-ai:
             - Chat: The model selected for the webpage (`LLM_MODELS.hidden = false`)
             - Agent: The defualt model in `LLM_MODELS`
         - An embedding model for vector search
-        - A model specified by `AI_UTILS_TIER.rerank_relevance` for reranking search results
+        - A model specified by `AI_UTILS_TIER.rerank_relevance` for reranking search results when more than 5 candidates remain after hybrid retrieval
     - For other services (e.g., summary generation), will use the model specified in `AI_UTILS_TIER`
 
 ### Agent configurations
